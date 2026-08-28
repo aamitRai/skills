@@ -23,6 +23,15 @@ ERR_SKILL_DUPLICATE = "A skill with this name already exists in this category"
 
 ERR_COMMENT_NOT_FOUND = "Comment not found"
 
+# ─── Timetable ───────────────────────────────────────────────────────────────
+
+ERR_TIMETABLE_TEMPLATE_DUPLICATE = "A timetable template with this name already exists"
+ERR_TIMETABLE_TEMPLATE_NOT_FOUND = "Timetable template not found"
+ERR_TIMETABLE_TASK_NOT_FOUND = "Timetable task not found"
+ERR_TIMETABLE_DAY_NOT_FOUND = "Timetable day not found"
+ERR_TIMETABLE_SCHEDULE_NOT_FOUND = "Timetable schedule not found"
+ERR_TIMETABLE_INVALID = "Invalid timetable configuration"
+
 # ─── General ─────────────────────────────────────────────────────────────────
 
 ERR_INTERNAL = "An unexpected error occurred"

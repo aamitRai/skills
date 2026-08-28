@@ -31,3 +31,23 @@ class CommentNotFoundError(AppError):
 
 class DuplicateError(AppError):
     """A resource with the same name already exists."""
+
+
+class TimetableTemplateNotFoundError(AppError):
+    """Timetable template not found."""
+
+
+class TimetableTaskNotFoundError(AppError):
+    """Timetable task not found."""
+
+
+class TimetableDayNotFoundError(AppError):
+    """Timetable day not found."""
+
+
+class TimetableScheduleNotFoundError(AppError):
+    """Timetable schedule not found."""
+
+
+class TimetableValidationError(AppError):
+    """Timetable validation failed."""

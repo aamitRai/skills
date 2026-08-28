@@ -6,9 +6,10 @@ Initializes Beanie document store and provides dependency injection.
 
 import logging
 
+import certifi
+
 from beanie import init_beanie
 from motor.motor_asyncio import AsyncIOMotorClient
-import certifi
 
 from app.core.config import settings
 from app.models.user import User
@@ -17,6 +18,12 @@ from app.models.progress import SkillProgress
 from app.models.comment import Comment
 from app.models.quote import Quote
 from app.models.settings import UserSettings
+from app.models.timetable import (
+    CustomSchedule,
+    TimetableScheduleDay,
+    TimetableTask,
+    TimetableTemplate,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +39,7 @@ async def init_db() -> None:
     global _client
     _client = AsyncIOMotorClient(
         settings.MONGODB_URI,
-            tlsCAFile=certifi.where(),
+        tlsCAFile=certifi.where(),
         serverSelectionTimeoutMS=5000,
     )
     await init_beanie(
@@ -45,6 +52,10 @@ async def init_db() -> None:
             Comment,
             Quote,
             UserSettings,
+            TimetableTemplate,
+            TimetableTask,
+            TimetableScheduleDay,
+            CustomSchedule,
         ],
     )
     logger.info(

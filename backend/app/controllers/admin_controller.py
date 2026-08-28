@@ -12,6 +12,7 @@ from app.schemas.user_schemas import UserCreateRequest
 from app.services.auth_service import AuthService
 from app.services.category_service import CategoryService
 from app.services.quote_service import QuoteService
+from app.services.timetable_service import TimetableService
 
 logger = logging.getLogger(__name__)
 
@@ -26,10 +27,12 @@ class AdminController:
         auth_service: AuthService,
         category_service: CategoryService,
         quote_service: QuoteService,
+        timetable_service: TimetableService,
     ) -> None:
         self._auth_service = auth_service
         self._category_service = category_service
         self._quote_service = quote_service
+        self._timetable_service = timetable_service
         self._user_repo = UserRepository()
 
     async def bootstrap(self) -> dict:
@@ -42,6 +45,9 @@ class AdminController:
             "categories_imported": 0,
             "skills_imported": 0,
             "quotes_imported": 0,
+            "timetable_templates_imported": 0,
+            "timetable_days_imported": 0,
+            "timetable_tasks_imported": 0,
         }
 
         try:
@@ -103,5 +109,17 @@ class AdminController:
                 logger.info(log.LOG_BOOTSTRAP_QUOTES_IMPORTED, count)
             except Exception as exc:
                 logger.error(log.LOG_BOOTSTRAP_FAILED, str(exc), exc_info=True)
+
+        try:
+            timetable_result = await self._timetable_service.bootstrap_defaults(
+                user_id
+            )
+            result["timetable_templates_imported"] = timetable_result[
+                "templates_created"
+            ]
+            result["timetable_days_imported"] = timetable_result["days_created"]
+            result["timetable_tasks_imported"] = timetable_result["tasks_created"]
+        except Exception as exc:
+            logger.error(log.LOG_BOOTSTRAP_FAILED, str(exc), exc_info=True)
 
         return result

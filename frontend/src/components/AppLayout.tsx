@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router'
 
 import {
   Brain,
+  CalendarClock,
   FolderOpen,
   LayoutDashboard,
   LogOut,
@@ -17,6 +18,7 @@ import { useUIStore } from '@/stores/uiStore'
 
 const navItems = [
   { label: 'Dashboard', path: '/', icon: LayoutDashboard },
+  { label: 'Timetable', path: '/timetable', icon: CalendarClock },
   { label: 'Categories', path: '/categories', icon: FolderOpen },
   { label: 'Profile', path: '/profile', icon: User },
   { label: 'Settings', path: '/settings', icon: Settings },
@@ -24,13 +26,13 @@ const navItems = [
 
 export default function AppLayout() {
   // No props needed
-  const { logout, session } = useAuthStore()
+  const { logout, user } = useAuthStore()
   const { sidebarCollapsed, toggleSidebar } = useUIStore()
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
 
-  const handleLogout = () => {
-    logout()
+  const handleLogout = async () => {
+    await logout()
     window.location.href = '/login'
   }
 
@@ -115,15 +117,15 @@ export default function AppLayout() {
         <div className="p-3 border-t border-border-hairline">
           <div className="flex items-center gap-3 px-2">
             <div className="w-8 h-8 rounded-full bg-accent-signal/20 flex items-center justify-center text-accent-signal text-xs font-bold shrink-0">
-              {session?.name?.charAt(0)?.toUpperCase() ?? 'A'}
+              {user?.name?.charAt(0)?.toUpperCase() ?? 'A'}
             </div>
             {!sidebarCollapsed && (
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-text-primary truncate">
-                  {session?.name ?? 'User'}
+                  {user?.name ?? 'User'}
                 </p>
                 <p className="text-xs text-text-muted truncate">
-                  {session?.email ?? ''}
+                  {user?.email ?? ''}
                 </p>
               </div>
             )}

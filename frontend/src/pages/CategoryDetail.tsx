@@ -119,7 +119,7 @@ export default function CategoryDetail() {
     setMoveLoadingId(skillId)
     try {
       await moveSkill(skillId, direction)
-    } catch (err) {
+    } catch {
       toast.error('Failed to move skill')
     } finally {
       setMoveLoadingId(null)

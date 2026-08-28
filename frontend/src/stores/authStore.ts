@@ -66,7 +66,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   updateProfile: async (updates) => {
-    const updated = await authApi.updateProfile(updates)
+    const updated = await userApi.updateProfile(updates)
     localStorage.setItem('auth_user', JSON.stringify(updated))
     set({ user: updated })
   },

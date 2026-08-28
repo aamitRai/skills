@@ -7,6 +7,7 @@ from app.api.routes.skills import router as skills_router
 from app.api.routes.progress import router as progress_router
 from app.api.routes.comments import router as comments_router
 from app.api.routes.dashboard import router as dashboard_router
+from app.api.routes.timetable import router as timetable_router
 from app.api.routes.quotes import router as quotes_router
 from app.api.routes.admin import router as admin_router
 
@@ -18,6 +19,7 @@ __all__ = [
     "progress_router",
     "comments_router",
     "dashboard_router",
+    "timetable_router",
     "quotes_router",
     "admin_router",
 ]

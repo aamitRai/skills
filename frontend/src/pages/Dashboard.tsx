@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
+import { CalendarClock } from 'lucide-react'
 
+import { timetableApi, type TodayScheduleResponse } from '@/api/timetable.api'
 import { quotesApi, type QuoteResponse } from '@/api/quotes.api'
 import CategoryTile from '@/components/CategoryTile'
 import ProgressRing from '@/components/ProgressRing'
@@ -17,11 +19,20 @@ export default function Dashboard() {
   const { user } = useAuthStore()
   const { categories, getOverallProgress, getAllSkills, getSkillProgress } = useDataStore()
   const [quote, setQuote] = useState<QuoteResponse>(FALLBACK_QUOTE)
+  const [todaySchedule, setTodaySchedule] = useState<TodayScheduleResponse | null>(null)
 
   useEffect(() => {
-    quotesApi.getToday().then((q) => {
-      if (q) setQuote(q)
-    }).catch(() => { })
+    quotesApi
+      .getToday()
+      .then((q) => {
+        if (q) setQuote(q)
+      })
+      .catch(() => {})
+
+    timetableApi
+      .getToday()
+      .then(setTodaySchedule)
+      .catch(() => {})
   }, [])
 
   const allSkills = getAllSkills()
@@ -63,7 +74,7 @@ export default function Dashboard() {
       <Separator className="bg-border-hairline" />
 
       {/* Top Stats Row */}
-      <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <motion.div variants={container} initial="hidden" animate="show" className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Progress Ring Card */}
         <motion.div variants={item}>
           <Card>
@@ -97,6 +108,54 @@ export default function Dashboard() {
                 <p className="text-base font-bold text-text-primary italic leading-relaxed">"{quote.text}"</p>
                 <footer className="text-xs text-text-muted mt-2 font-mono">— {quote.author}</footer>
               </blockquote>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Timetable Snapshot */}
+        <motion.div variants={item}>
+          <Card className="h-full">
+            <CardContent className="p-5 space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <CalendarClock size={16} className="text-accent-signal" />
+                  <h4 className="text-xs text-text-muted uppercase tracking-wider font-medium">
+                    Timetable
+                  </h4>
+                </div>
+                <Link to="/timetable" className="text-xs text-accent-signal hover:underline">
+                  Open
+                </Link>
+              </div>
+              <div className="space-y-3">
+                <div>
+                  <p className="text-sm font-medium text-text-primary">
+                    {todaySchedule?.day_of_week ?? 'Today'}
+                  </p>
+                  <p className="text-xs text-text-secondary">
+                    {todaySchedule?.template?.name ?? 'Loading schedule'}
+                  </p>
+                </div>
+                <Separator className="bg-border-hairline" />
+                <div className="space-y-2">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-wider text-text-muted">Current</p>
+                    <p className="text-sm text-text-primary">
+                      {todaySchedule?.current_task
+                        ? `${todaySchedule.current_task.emoji} ${todaySchedule.current_task.title}`
+                        : 'No active task'}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase tracking-wider text-text-muted">Next</p>
+                    <p className="text-sm text-text-primary">
+                      {todaySchedule?.next_task
+                        ? `${todaySchedule.next_task.emoji} ${todaySchedule.next_task.title}`
+                        : 'Nothing upcoming'}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </motion.div>

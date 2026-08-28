@@ -7,27 +7,30 @@ All database operations use Beanie ODM (MongoDB).
 
 from fastapi import Depends
 
-from app.repositories.user_repository import UserRepository
 from app.repositories.category_repository import CategoryRepository
-from app.repositories.progress_repository import ProgressRepository
 from app.repositories.comment_repository import CommentRepository
+from app.repositories.progress_repository import ProgressRepository
 from app.repositories.quote_repository import QuoteRepository
 from app.repositories.settings_repository import SettingsRepository
+from app.repositories.timetable_repository import TimetableRepository
+from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
 from app.services.category_service import CategoryService
-from app.services.progress_service import ProgressService
 from app.services.comment_service import CommentService
 from app.services.dashboard_service import DashboardService
+from app.services.progress_service import ProgressService
 from app.services.quote_service import QuoteService
+from app.services.timetable_service import TimetableService
 from app.controllers.auth_controller import AuthController
-from app.controllers.user_controller import UserController
+from app.controllers.admin_controller import AdminController
 from app.controllers.category_controller import CategoryController
-from app.controllers.skill_controller import SkillController
-from app.controllers.progress_controller import ProgressController
 from app.controllers.comment_controller import CommentController
 from app.controllers.dashboard_controller import DashboardController
+from app.controllers.progress_controller import ProgressController
 from app.controllers.quote_controller import QuoteController
-from app.controllers.admin_controller import AdminController
+from app.controllers.skill_controller import SkillController
+from app.controllers.timetable_controller import TimetableController
+from app.controllers.user_controller import UserController
 
 
 # --- Repository instances (Beanie ODM — no session needed) ---
@@ -60,6 +63,11 @@ async def get_quote_repository() -> QuoteRepository:
 async def get_settings_repository() -> SettingsRepository:
     """Create SettingsRepository instance."""
     return SettingsRepository()
+
+
+async def get_timetable_repository() -> TimetableRepository:
+    """Create TimetableRepository instance."""
+    return TimetableRepository()
 
 
 # --- Service instances ---
@@ -109,6 +117,13 @@ async def get_quote_service(
 ) -> QuoteService:
     """Create QuoteService instance."""
     return QuoteService(quote_repo)
+
+
+async def get_timetable_service(
+    timetable_repo: TimetableRepository = Depends(get_timetable_repository),
+) -> TimetableService:
+    """Create TimetableService instance."""
+    return TimetableService(timetable_repo)
 
 
 # --- Controller instances ---
@@ -169,14 +184,23 @@ async def get_quote_controller(
     return QuoteController(service=service)
 
 
+async def get_timetable_controller(
+    service: TimetableService = Depends(get_timetable_service),
+) -> TimetableController:
+    """Create TimetableController instance."""
+    return TimetableController(service=service)
+
+
 async def get_admin_controller(
     auth_service: AuthService = Depends(get_auth_service),
     category_service: CategoryService = Depends(get_category_service),
     quote_service: QuoteService = Depends(get_quote_service),
+    timetable_service: TimetableService = Depends(get_timetable_service),
 ) -> AdminController:
     """Create AdminController instance."""
     return AdminController(
         auth_service=auth_service,
         category_service=category_service,
         quote_service=quote_service,
+        timetable_service=timetable_service,
     )

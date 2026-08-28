@@ -20,6 +20,11 @@ from app.exceptions.app_exceptions import (
     CommentNotFoundError,
     DuplicateError,
     InvalidCredentialsError,
+    TimetableDayNotFoundError,
+    TimetableScheduleNotFoundError,
+    TimetableTaskNotFoundError,
+    TimetableTemplateNotFoundError,
+    TimetableValidationError,
     SkillNotFoundError,
     TokenError,
     UserNotFoundError,
@@ -99,6 +104,51 @@ def register_exception_handlers(app: FastAPI) -> None:
         return JSONResponse(
             status_code=HTTP_404_NOT_FOUND,
             content={"error": "comment_not_found", "message": str(exc)},
+        )
+
+    @app.exception_handler(TimetableTemplateNotFoundError)
+    async def timetable_template_not_found_handler(
+        request: Request, exc: TimetableTemplateNotFoundError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_404_NOT_FOUND,
+            content={"error": "timetable_template_not_found", "message": str(exc)},
+        )
+
+    @app.exception_handler(TimetableTaskNotFoundError)
+    async def timetable_task_not_found_handler(
+        request: Request, exc: TimetableTaskNotFoundError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_404_NOT_FOUND,
+            content={"error": "timetable_task_not_found", "message": str(exc)},
+        )
+
+    @app.exception_handler(TimetableDayNotFoundError)
+    async def timetable_day_not_found_handler(
+        request: Request, exc: TimetableDayNotFoundError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_404_NOT_FOUND,
+            content={"error": "timetable_day_not_found", "message": str(exc)},
+        )
+
+    @app.exception_handler(TimetableScheduleNotFoundError)
+    async def timetable_schedule_not_found_handler(
+        request: Request, exc: TimetableScheduleNotFoundError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_404_NOT_FOUND,
+            content={"error": "timetable_schedule_not_found", "message": str(exc)},
+        )
+
+    @app.exception_handler(TimetableValidationError)
+    async def timetable_validation_handler(
+        request: Request, exc: TimetableValidationError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_400_BAD_REQUEST,
+            content={"error": "timetable_validation", "message": str(exc)},
         )
 
     @app.exception_handler(AppError)

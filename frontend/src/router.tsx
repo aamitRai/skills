@@ -10,6 +10,7 @@ import LoginPage from '@/pages/LoginPage'
 import Profile from '@/pages/Profile'
 import Settings from '@/pages/Settings'
 import SkillDetail from '@/pages/SkillDetail'
+import Timetable from '@/pages/Timetable'
 
 const router = createBrowserRouter(
   [
@@ -26,6 +27,7 @@ const router = createBrowserRouter(
           element: <ProtectedRoute />,
           children: [
             { path: '/', element: <Dashboard /> },
+            { path: '/timetable', element: <Timetable /> },
             { path: '/categories', element: <Categories /> },
             { path: '/category/:categoryId', element: <CategoryDetail /> },
             { path: '/skill/:skillId', element: <SkillDetail /> },

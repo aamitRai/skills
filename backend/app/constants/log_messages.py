@@ -29,6 +29,16 @@ LOG_PROGRESS_UPDATED = "[Progress] Updated: %s"
 LOG_COMMENT_CREATED = "[Comment] Created: %s"
 LOG_COMMENT_DELETED = "[Comment] Deleted: %s"
 
+# ─── Timetable ───────────────────────────────────────────────────────────────
+
+LOG_TIMETABLE_TEMPLATE_CREATED = "[Timetable] Template created: %s"
+LOG_TIMETABLE_TEMPLATE_UPDATED = "[Timetable] Template updated: %s"
+LOG_TIMETABLE_TEMPLATE_DELETED = "[Timetable] Template deleted: %s"
+LOG_TIMETABLE_TASK_CREATED = "[Timetable] Task created: %s"
+LOG_TIMETABLE_TASK_UPDATED = "[Timetable] Task updated: %s"
+LOG_TIMETABLE_TASK_DELETED = "[Timetable] Task deleted: %s"
+LOG_TIMETABLE_BOOTSTRAPPED = "[Timetable] Default schedule bootstrapped for user: %s"
+
 # ─── Dashboard ───────────────────────────────────────────────────────────────
 
 LOG_DASHBOARD_SUMMARY_COMPUTED = "[Dashboard] Summary computed for user: %s"

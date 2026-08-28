@@ -6,6 +6,12 @@ from app.models.progress import SkillProgress
 from app.models.comment import Comment
 from app.models.quote import Quote
 from app.models.settings import UserSettings
+from app.models.timetable import (
+    CustomSchedule,
+    TimetableScheduleDay,
+    TimetableTask,
+    TimetableTemplate,
+)
 
 __all__ = [
     "User",
@@ -15,4 +21,8 @@ __all__ = [
     "Comment",
     "Quote",
     "UserSettings",
+    "TimetableTemplate",
+    "TimetableTask",
+    "TimetableScheduleDay",
+    "CustomSchedule",
 ]
