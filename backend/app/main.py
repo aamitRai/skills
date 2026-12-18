@@ -10,6 +10,9 @@ from app.api.routes import (
     categories_router,
     comments_router,
     dashboard_router,
+    life_rules_router,
+    lessons_learned_router,
+    goals_router,
     progress_router,
     timetable_router,
     quotes_router,
@@ -43,6 +46,9 @@ def create_app() -> FastAPI:
     app.include_router(progress_router)
     app.include_router(comments_router)
     app.include_router(dashboard_router)
+    app.include_router(life_rules_router)
+    app.include_router(lessons_learned_router)
+    app.include_router(goals_router)
     app.include_router(timetable_router)
     app.include_router(quotes_router)
     app.include_router(admin_router)

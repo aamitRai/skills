@@ -11,7 +11,10 @@ from app.schemas.category_schemas import CategoryCreateRequest, SkillCreateReque
 from app.schemas.user_schemas import UserCreateRequest
 from app.services.auth_service import AuthService
 from app.services.category_service import CategoryService
+from app.services.life_rules_service import LifeRuleService
+from app.services.lessons_learned_service import LessonLearnedService
 from app.services.quote_service import QuoteService
+from app.services.goals_service import GoalCardService
 from app.services.timetable_service import TimetableService
 
 logger = logging.getLogger(__name__)
@@ -27,11 +30,17 @@ class AdminController:
         auth_service: AuthService,
         category_service: CategoryService,
         quote_service: QuoteService,
+        goal_service: GoalCardService,
+        life_rule_service: LifeRuleService,
+        lesson_service: LessonLearnedService,
         timetable_service: TimetableService,
     ) -> None:
         self._auth_service = auth_service
         self._category_service = category_service
         self._quote_service = quote_service
+        self._goal_service = goal_service
+        self._life_rule_service = life_rule_service
+        self._lesson_service = lesson_service
         self._timetable_service = timetable_service
         self._user_repo = UserRepository()
 
@@ -45,6 +54,9 @@ class AdminController:
             "categories_imported": 0,
             "skills_imported": 0,
             "quotes_imported": 0,
+            "goals_imported": 0,
+            "life_rules_imported": 0,
+            "lessons_imported": 0,
             "timetable_templates_imported": 0,
             "timetable_days_imported": 0,
             "timetable_tasks_imported": 0,
@@ -119,6 +131,29 @@ class AdminController:
             ]
             result["timetable_days_imported"] = timetable_result["days_created"]
             result["timetable_tasks_imported"] = timetable_result["tasks_created"]
+        except Exception as exc:
+            logger.error(log.LOG_BOOTSTRAP_FAILED, str(exc), exc_info=True)
+
+        try:
+            goals_imported = await self._goal_service.bootstrap_defaults(user_id)
+            result["goals_imported"] = goals_imported
+            logger.info(log.LOG_GOAL_BOOTSTRAPPED, user_id)
+        except Exception as exc:
+            logger.error(log.LOG_BOOTSTRAP_FAILED, str(exc), exc_info=True)
+
+        try:
+            life_rules_imported = await self._life_rule_service.bootstrap_defaults(
+                user_id
+            )
+            result["life_rules_imported"] = life_rules_imported
+            logger.info(log.LOG_LIFE_RULE_BOOTSTRAPPED, user_id)
+        except Exception as exc:
+            logger.error(log.LOG_BOOTSTRAP_FAILED, str(exc), exc_info=True)
+
+        try:
+            lessons_imported = await self._lesson_service.bootstrap_defaults(user_id)
+            result["lessons_imported"] = lessons_imported
+            logger.info(log.LOG_LESSON_BOOTSTRAPPED, user_id)
         except Exception as exc:
             logger.error(log.LOG_BOOTSTRAP_FAILED, str(exc), exc_info=True)
 

@@ -4,10 +4,13 @@ import { Link, Outlet, useLocation } from 'react-router'
 import {
   Brain,
   CalendarClock,
+  Lightbulb,
   FolderOpen,
   LayoutDashboard,
   LogOut,
   Menu,
+  ScrollText,
+  Target,
   Settings,
   User,
   X,
@@ -19,7 +22,10 @@ import { useUIStore } from '@/stores/uiStore'
 const navItems = [
   { label: 'Dashboard', path: '/', icon: LayoutDashboard },
   { label: 'Timetable', path: '/timetable', icon: CalendarClock },
-  { label: 'Categories', path: '/categories', icon: FolderOpen },
+  { label: 'Goals & Plan', path: '/goals', icon: Target },
+  { label: 'Life Rules', path: '/life-rules', icon: ScrollText },
+  { label: 'Lessons Learned', path: '/lessons-learned', icon: Lightbulb },
+  { label: 'Skills', path: '/categories', icon: FolderOpen },
   { label: 'Profile', path: '/profile', icon: User },
   { label: 'Settings', path: '/settings', icon: Settings },
 ]

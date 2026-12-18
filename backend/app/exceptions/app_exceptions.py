@@ -51,3 +51,27 @@ class TimetableScheduleNotFoundError(AppError):
 
 class TimetableValidationError(AppError):
     """Timetable validation failed."""
+
+
+class GoalCardNotFoundError(AppError):
+    """Goal card not found."""
+
+
+class GoalCardValidationError(AppError):
+    """Goal card validation failed."""
+
+
+class LifeRuleNotFoundError(AppError):
+    """Life rule not found."""
+
+
+class LifeRuleValidationError(AppError):
+    """Life rule validation failed."""
+
+
+class LessonLearnedNotFoundError(AppError):
+    """Lesson learned not found."""
+
+
+class LessonLearnedValidationError(AppError):
+    """Lesson learned validation failed."""

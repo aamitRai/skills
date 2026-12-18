@@ -12,6 +12,9 @@ class UserSettings(Document):
     user_id: str = Field(index=True, unique=True)
     theme: str = "light"
     remember: bool = False
+    goals_seeded: bool = False
+    life_rules_seeded: bool = False
+    lessons_learned_seeded: bool = False
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 

@@ -19,6 +19,12 @@ from app.exceptions.app_exceptions import (
     CategoryNotFoundError,
     CommentNotFoundError,
     DuplicateError,
+    GoalCardNotFoundError,
+    GoalCardValidationError,
+    LifeRuleNotFoundError,
+    LifeRuleValidationError,
+    LessonLearnedNotFoundError,
+    LessonLearnedValidationError,
     InvalidCredentialsError,
     TimetableDayNotFoundError,
     TimetableScheduleNotFoundError,
@@ -149,6 +155,60 @@ def register_exception_handlers(app: FastAPI) -> None:
         return JSONResponse(
             status_code=HTTP_400_BAD_REQUEST,
             content={"error": "timetable_validation", "message": str(exc)},
+        )
+
+    @app.exception_handler(GoalCardNotFoundError)
+    async def goal_not_found_handler(
+        request: Request, exc: GoalCardNotFoundError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_404_NOT_FOUND,
+            content={"error": "goal_not_found", "message": str(exc)},
+        )
+
+    @app.exception_handler(GoalCardValidationError)
+    async def goal_validation_handler(
+        request: Request, exc: GoalCardValidationError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_400_BAD_REQUEST,
+            content={"error": "goal_validation", "message": str(exc)},
+        )
+
+    @app.exception_handler(LifeRuleNotFoundError)
+    async def life_rule_not_found_handler(
+        request: Request, exc: LifeRuleNotFoundError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_404_NOT_FOUND,
+            content={"error": "life_rule_not_found", "message": str(exc)},
+        )
+
+    @app.exception_handler(LifeRuleValidationError)
+    async def life_rule_validation_handler(
+        request: Request, exc: LifeRuleValidationError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_400_BAD_REQUEST,
+            content={"error": "life_rule_validation", "message": str(exc)},
+        )
+
+    @app.exception_handler(LessonLearnedNotFoundError)
+    async def lesson_not_found_handler(
+        request: Request, exc: LessonLearnedNotFoundError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_404_NOT_FOUND,
+            content={"error": "lesson_not_found", "message": str(exc)},
+        )
+
+    @app.exception_handler(LessonLearnedValidationError)
+    async def lesson_validation_handler(
+        request: Request, exc: LessonLearnedValidationError
+    ) -> JSONResponse:
+        return JSONResponse(
+            status_code=HTTP_400_BAD_REQUEST,
+            content={"error": "lesson_validation", "message": str(exc)},
         )
 
     @app.exception_handler(AppError)

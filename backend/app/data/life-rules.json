@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "title": "Don't waste time",
+      "description": "Don't spend hours on things that don't contribute to the life I'm trying to build.",
+      "category": "Time",
+      "sort_order": 0
+    },
+    {
+      "title": "Build before consuming",
+      "description": "Spend more time creating than consuming.",
+      "category": "Discipline",
+      "sort_order": 1
+    },
+    {
+      "title": "Think long term",
+      "description": "Don't sacrifice my future for temporary pleasure.",
+      "category": "Mindset",
+      "sort_order": 2
+    },
+    {
+      "title": "Protect my health",
+      "description": "My body is one of my most important assets.",
+      "category": "Health",
+      "sort_order": 3
+    },
+    {
+      "title": "Don't negotiate with laziness",
+      "description": "If something important needs to be done, start.",
+      "category": "Discipline",
+      "sort_order": 4
+    },
+    {
+      "title": "Increase income before lifestyle",
+      "description": "Earn more before increasing unnecessary expenses.",
+      "category": "Money",
+      "sort_order": 5
+    },
+    {
+      "title": "Stay consistent",
+      "description": "A few bad days should never become a bad month.",
+      "category": "Discipline",
+      "sort_order": 6
+    },
+    {
+      "title": "Never stop learning",
+      "description": "Always keep improving my skills and knowledge.",
+      "category": "Career",
+      "sort_order": 7
+    },
+    {
+      "title": "Don't compare",
+      "description": "Don't compare my life with someone else's highlight reel.",
+      "category": "Mindset",
+      "sort_order": 8
+    },
+    {
+      "title": "Be disciplined",
+      "description": "Discipline today creates the life I want tomorrow.",
+      "category": "Discipline",
+      "sort_order": 9
+    }
+  ]
+}

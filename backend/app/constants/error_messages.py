@@ -32,6 +32,22 @@ ERR_TIMETABLE_DAY_NOT_FOUND = "Timetable day not found"
 ERR_TIMETABLE_SCHEDULE_NOT_FOUND = "Timetable schedule not found"
 ERR_TIMETABLE_INVALID = "Invalid timetable configuration"
 
+# ─── Goals ──────────────────────────────────────────────────────────────────
+
+ERR_GOAL_NOT_FOUND = "Goal card not found"
+ERR_GOAL_INVALID = "Invalid goal card configuration"
+ERR_GOAL_ITEMS_REQUIRED = "At least one goal item is required"
+
+# ─── Life Rules ─────────────────────────────────────────────────────────────
+
+ERR_LIFE_RULE_NOT_FOUND = "Life rule not found"
+ERR_LIFE_RULE_INVALID = "Invalid life rule configuration"
+
+# ─── Lessons Learned ────────────────────────────────────────────────────────
+
+ERR_LESSON_NOT_FOUND = "Lesson learned not found"
+ERR_LESSON_INVALID = "Invalid lesson learned configuration"
+
 # ─── General ─────────────────────────────────────────────────────────────────
 
 ERR_INTERNAL = "An unexpected error occurred"

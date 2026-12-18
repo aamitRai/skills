@@ -39,6 +39,27 @@ LOG_TIMETABLE_TASK_UPDATED = "[Timetable] Task updated: %s"
 LOG_TIMETABLE_TASK_DELETED = "[Timetable] Task deleted: %s"
 LOG_TIMETABLE_BOOTSTRAPPED = "[Timetable] Default schedule bootstrapped for user: %s"
 
+# ─── Goals ──────────────────────────────────────────────────────────────────
+
+LOG_GOAL_CREATED = "[Goals] Created: %s"
+LOG_GOAL_UPDATED = "[Goals] Updated: %s"
+LOG_GOAL_DELETED = "[Goals] Deleted: %s"
+LOG_GOAL_BOOTSTRAPPED = "[Goals] Default cards bootstrapped for user: %s"
+
+# ─── Life Rules ─────────────────────────────────────────────────────────────
+
+LOG_LIFE_RULE_CREATED = "[LifeRules] Created: %s"
+LOG_LIFE_RULE_UPDATED = "[LifeRules] Updated: %s"
+LOG_LIFE_RULE_DELETED = "[LifeRules] Deleted: %s"
+LOG_LIFE_RULE_BOOTSTRAPPED = "[LifeRules] Default rules bootstrapped for user: %s"
+
+# ─── Lessons Learned ────────────────────────────────────────────────────────
+
+LOG_LESSON_CREATED = "[Lessons] Created: %s"
+LOG_LESSON_UPDATED = "[Lessons] Updated: %s"
+LOG_LESSON_DELETED = "[Lessons] Deleted: %s"
+LOG_LESSON_BOOTSTRAPPED = "[Lessons] Seed state initialized for user: %s"
+
 # ─── Dashboard ───────────────────────────────────────────────────────────────
 
 LOG_DASHBOARD_SUMMARY_COMPUTED = "[Dashboard] Summary computed for user: %s"

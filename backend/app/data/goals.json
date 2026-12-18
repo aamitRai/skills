@@ -1,0 +1,64 @@
+{
+  "goal_cards": [
+    {
+      "title": "2026",
+      "sort_order": 0,
+      "goal_items": [
+        "Become stronger technically",
+        "Target 12-15 LPA",
+        "Maintain excellent physique",
+        "Improve English / communication",
+        "Keep Aetherius alive"
+      ]
+    },
+    {
+      "title": "2027",
+      "sort_order": 1,
+      "goal_items": [
+        "Strong product-company role",
+        "Target 15-25+ LPA",
+        "First meaningful Aetherius revenue",
+        "Start aggressively targeting international opportunities",
+        "Start posting / sharing knowledge"
+      ]
+    },
+    {
+      "title": "2028",
+      "sort_order": 2,
+      "goal_items": [
+        "International role / relocation",
+        "Senior-level engineering trajectory",
+        "Aetherius becomes a serious business",
+        "Technical content + speaking",
+        "Multiple income sources"
+      ]
+    },
+    {
+      "title": "2029",
+      "sort_order": 3,
+      "goal_items": [
+        "International role / relocation",
+        "Senior-level engineering trajectory",
+        "Aetherius becomes a serious business",
+        "Technical content + speaking",
+        "Multiple income sources"
+      ]
+    },
+    {
+      "title": "2030",
+      "sort_order": 4,
+      "goal_items": [
+        "International career / business",
+        "Company with real scale",
+        "Conferences / large audiences",
+        "Financial independence",
+        "Mentor / leader / founder identity"
+      ]
+    },
+    {
+      "title": "---- Life",
+      "sort_order": 5,
+      "goal_items": []
+    }
+  ]
+}
